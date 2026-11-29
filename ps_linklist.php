@@ -77,16 +77,12 @@ class Ps_Linklist extends Module implements WidgetInterface
         $this->need_instance = 0;
         $this->tab = 'front_office_features';
 
-        $tabNames = [];
-        foreach (Language::getLanguages(true) as $lang) {
-            $tabNames[$lang['locale']] = $this->trans('Link List', [], 'Modules.Linklist.Admin', $lang['locale']);
-        }
+        // The translated tab names are only needed when the tabs are registered, see getTabs()
         $this->tabs = [
             [
                 'route_name' => 'admin_link_block_list',
                 'class_name' => 'AdminLinkWidget',
                 'visible' => true,
-                'name' => $tabNames,
                 'parent_class_name' => 'AdminParentThemes',
                 'wording' => 'Link List',
                 'wording_domain' => 'Modules.Linklist.Admin',
@@ -111,6 +107,30 @@ class Ps_Linklist extends Module implements WidgetInterface
             ])
         );
         $this->legacyBlockRepository = new LegacyLinkBlockRepository(Db::getInstance(), $this->context->shop, $this->context->getTranslator());
+    }
+
+    /**
+     * The tab names are translated in every active language, which loads one translation catalogue
+     * per language. It is only done here, when the tabs are actually read (module installation,
+     * activation...), instead of on every instantiation of the module.
+     *
+     * @return array
+     */
+    public function getTabs()
+    {
+        foreach ($this->tabs as &$tab) {
+            if (isset($tab['name'])) {
+                continue;
+            }
+
+            $tab['name'] = [];
+            foreach (Language::getLanguages(true) as $lang) {
+                $tab['name'][$lang['locale']] = $this->trans($tab['wording'], [], $tab['wording_domain'], $lang['locale']);
+            }
+        }
+        unset($tab);
+
+        return $this->tabs;
     }
 
     public function install()
