@@ -20,7 +20,7 @@
     "ts-loader": "^8.4.0",
     "ts-node": "^10.9.1",
     "uglify-save-license": "^0.4.1",
-    "webpack": "^4.46",
+    "webpack": "^5.113",
     "webpack-cli": "^3.3.10"
   },
   "dependencies": {
