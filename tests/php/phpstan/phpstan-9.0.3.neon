@@ -1,0 +1,7 @@
+includes:
+	- %currentWorkingDirectory%/tests/php/phpstan/phpstan.neon
+
+parameters:
+  # PrestaShop 9 and this module both require PHP 8.1 as a minimum: analyse at that level,
+  # whatever PHP runs the job, so that syntax newer than 8.1 is reported.
+  phpVersion: 80100
