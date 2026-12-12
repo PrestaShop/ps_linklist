@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3.1.0
+        uses: actions/checkout@v7.0.1
 
       - name: PHP syntax checker 8.1
         uses: prestashop/github-action-php-lint/8.1@master
@@ -29,7 +29,7 @@ jobs:
           php-version: '8.1'
 
       - name: Checkout
-        uses: actions/checkout@v3.1.0
+        uses: actions/checkout@v7.0.1
 
       - name: Cache dependencies
         uses: actions/cache@v3
