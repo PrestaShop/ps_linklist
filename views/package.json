@@ -24,6 +24,6 @@
     "webpack-cli": "^3.3.10"
   },
   "dependencies": {
-    "typescript": "^4.1.4"
+    "typescript": "^7.0.2"
   }
 }
