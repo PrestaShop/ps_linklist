@@ -245,7 +245,7 @@ class LinkBlockPresenter
                 continue;
             }
 
-            $meta = Meta::getCategoryMetas($categoryId, (int) $this->language->id, '', null);
+            $meta = Meta::getCategoryMetas($categoryId, (int) $this->language->id, '');
             $categoryLinks[] = [
                 'id' => 'link-category-' . $categoryId,
                 'class' => 'category-link',
