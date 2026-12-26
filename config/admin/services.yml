@@ -64,6 +64,7 @@ services:
     arguments:
       $connection: '@doctrine.dbal.default_connection'
       $dbPrefix: '%database_prefix%'
+      $idLang: '@=service("prestashop.adapter.legacy.context").getLanguage().id'
 
   # Grid Data Factory
   prestashop.module.link_block.grid.data_factory:

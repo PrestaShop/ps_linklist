@@ -31,6 +31,22 @@ use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteriaInterface;
 final class LinkBlockQueryBuilder extends AbstractDoctrineQueryBuilder
 {
     /**
+     * @var int
+     */
+    private $idLang;
+
+    /**
+     * @param Connection $connection
+     * @param string $dbPrefix
+     * @param int $idLang
+     */
+    public function __construct(Connection $connection, $dbPrefix, $idLang)
+    {
+        parent::__construct($connection, $dbPrefix);
+        $this->idLang = (int) $idLang;
+    }
+
+    /**
      * @param SearchCriteriaInterface|null $searchCriteria
      *
      * @return QueryBuilder
@@ -40,19 +56,20 @@ final class LinkBlockQueryBuilder extends AbstractDoctrineQueryBuilder
         $qb = $this->getQueryBuilder($searchCriteria->getFilters());
         $qb->select('
             lb.id_link_block,
-            lbl.name AS block_name,
+            COALESCE(MAX(CASE WHEN lbl.id_lang = :context_lang_id THEN lbl.name END), MAX(lbl.name)) AS block_name,
             lb.id_hook,
             h.name as hook_name,
             h.title as hook_title,
             h.description as hook_description,
             lbs.position as position,
-            GROUP_CONCAT(s.name SEPARATOR ", ") as shop_name
+            GROUP_CONCAT(DISTINCT s.name SEPARATOR ", ") as shop_name
             ')
             ->groupBy('lb.id_link_block')
             ->orderBy(
                 $searchCriteria->getOrderBy(),
                 $searchCriteria->getOrderWay()
             )
+            ->setParameter('context_lang_id', $this->idLang)
         ;
 
         if ($searchCriteria->getLimit() > 0) {
