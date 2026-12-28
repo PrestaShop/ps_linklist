@@ -1,0 +1,6 @@
+# Base PHPStan configuration for the module, included by the version-specific configs.
+# The shared action merges vendor/prestashop/php-dev-tools/phpstan/ps-module-extension.neon
+# and passes the analysed paths (ps_linklist.php, src/, upgrade/) on the command line.
+parameters:
+  parallel:
+    maximumNumberOfProcesses: 1
